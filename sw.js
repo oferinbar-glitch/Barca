@@ -1,5 +1,5 @@
 // Network-first: always the newest version when online; cached copy when offline.
-const CACHE = "lineup-3521b223";
+const CACHE = "lineup-a4d10542";
 const CORE = [
   "./",
   "index.html",
@@ -119,6 +119,7 @@ const CORE = [
   "assets/teams/barcelona.png",
   "assets/teams/celta.png",
   "assets/teams/deportivo.png",
+  "assets/teams/mancity.png",
   "assets/teams/sabah.png",
   "assets/teams/villarreal.png"
 ];
