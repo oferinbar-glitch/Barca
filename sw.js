@@ -1,5 +1,5 @@
 // Network-first: always the newest version when online; cached copy when offline.
-const CACHE = "lineup-a4d10542";
+const CACHE = "lineup-454fbdae";
 const CORE = [
   "./",
   "index.html",
@@ -24,6 +24,7 @@ const CORE = [
   "assets/cards/fermin.webp",
   "assets/cards/gavi.webp",
   "assets/cards/gordon.webp",
+  "assets/cards/goren.webp",
   "assets/cards/jesus.webp",
   "assets/cards/joangarcia.webp",
   "assets/cards/kounde.webp",
@@ -55,6 +56,7 @@ const CORE = [
   "assets/faces/fermin.webp",
   "assets/faces/gavi.webp",
   "assets/faces/gordon.webp",
+  "assets/faces/goren.webp",
   "assets/faces/jesus.webp",
   "assets/faces/joangarcia.webp",
   "assets/faces/kounde.webp",

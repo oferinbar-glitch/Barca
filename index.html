@@ -1215,6 +1215,7 @@ const DEFAULT_SQUAD = [
  {id:"p12", first:"בריאן", last:"פרינאס", pos:"קשר", pos2:"קשר מרכזי", nat:"ספרד", accept:["פרינאס","בריאן פרינאס"], ask:["פרינס"]},
  {id:"p13", first:"", last:"גאבי", pos:"קשר", pos2:"קשר מרכזי", nat:"ספרד", accept:["גאבי","גבי"], ask:["גאווי"]},
  {id:"p28", first:"", last:"פדרי", pos:"קשר", pos2:"קשר מרכזי", nat:"ספרד", accept:["פדרי"], ask:["פדרו"]},
+  {id:"p29", first:"אוריין", last:"גורן", pos:"קשר", pos2:"קשר מרכזי", nat:"ישראל", accept:["גורן","אוריין גורן","אוריאן גורן","אורין גורן"], ask:["גוראן","אוריין","אוריאן"]},
  {id:"p14", first:"פרמין", last:"לופז", pos:"קשר", pos2:"קשר התקפי", nat:"ספרד", accept:["פרמין","פרמין לופז"], ask:["פירמין"]},
  {id:"p15", first:"רודרי", last:"הרננדס", pos:"קשר", pos2:"קשר אחורי", nat:"ספרד", accept:["רודרי","רודרי הרננדס"], ask:["רודריגו","רודרי הרננדז"]},
  {id:"p16", first:"דני", last:"אולמו", pos:"קשר", pos2:"קשר התקפי", nat:"ספרד", accept:["אולמו","דני אולמו"], ask:["אולמוס"]},
@@ -1276,10 +1277,16 @@ function enc(obj){const s=unescape(encodeURIComponent(JSON.stringify(obj)));let 
 function dec(str){try{const s=atob(str);let o="";for(let i=0;i<s.length;i++)o+=String.fromCharCode(s.charCodeAt(i)^XK.charCodeAt(i%XK.length));return JSON.parse(decodeURIComponent(escape(o)));}catch(e){return null}}
 
 let squad = jget(K.squad,null) || JSON.parse(JSON.stringify(DEFAULT_SQUAD));
+/* players added to the default squad later reach a squad already saved on the phone, once each */
+(function(){ const added=["p29"]; let seen=[]; try{ seen=JSON.parse(localStorage.getItem("fcb_sq_added")||"[]"); }catch(e){}
+  let ch=false; added.forEach(id=>{ if(seen.includes(id)) return; seen.push(id);
+    if(!squad.some(p=>p.id===id)){ const d=DEFAULT_SQUAD.find(p=>p.id===id); if(d){ squad.push(JSON.parse(JSON.stringify(d))); ch=true; } } });
+  try{ localStorage.setItem("fcb_sq_added",JSON.stringify(seen)); }catch(e){}
+  if(ch&&jget(K.squad,null)) jset(K.squad,squad); })();
 function saveSquad(){jset(K.squad,squad)}
 let customPhotos = jget("fcb_photos_v1",{});
 function savePhotos(){jset("fcb_photos_v1",customPhotos)}
-const CARD_FACES={p5:"assets/faces/balde.webp",p25:"assets/faces/bardghji.webp",p8:"assets/faces/christensen.webp",p16:"assets/faces/olmo.webp",p17:"assets/faces/dejong.webp",p11:"assets/faces/ericgarcia.webp",p14:"assets/faces/fermin.webp",p13:"assets/faces/gavi.webp",p21:"assets/faces/yamal.webp",p22:"assets/faces/raphinha.webp",p23:"assets/faces/adeyemi.webp",p18:"assets/faces/bernal.webp",p12:"assets/faces/farinas.webp",p4:"assets/faces/cancelo.webp",p9:"assets/faces/martin.webp",p10:"assets/faces/kounde.webp",p6:"assets/faces/cubarsi.webp",p28:"assets/faces/pedri.webp",p2:"assets/faces/szczesny.webp",p24:"assets/faces/gordon.webp",p20:"assets/faces/abdelkarim.webp",p19:"assets/faces/jesus.webp",p1:"assets/faces/joangarcia.webp",p3:"assets/faces/livakovic.webp",p15:"assets/faces/rodri.webp",p7:"assets/faces/espart.webp"};
+const CARD_FACES={p29:"assets/faces/goren.webp",p5:"assets/faces/balde.webp",p25:"assets/faces/bardghji.webp",p8:"assets/faces/christensen.webp",p16:"assets/faces/olmo.webp",p17:"assets/faces/dejong.webp",p11:"assets/faces/ericgarcia.webp",p14:"assets/faces/fermin.webp",p13:"assets/faces/gavi.webp",p21:"assets/faces/yamal.webp",p22:"assets/faces/raphinha.webp",p23:"assets/faces/adeyemi.webp",p18:"assets/faces/bernal.webp",p12:"assets/faces/farinas.webp",p4:"assets/faces/cancelo.webp",p9:"assets/faces/martin.webp",p10:"assets/faces/kounde.webp",p6:"assets/faces/cubarsi.webp",p28:"assets/faces/pedri.webp",p2:"assets/faces/szczesny.webp",p24:"assets/faces/gordon.webp",p20:"assets/faces/abdelkarim.webp",p19:"assets/faces/jesus.webp",p1:"assets/faces/joangarcia.webp",p3:"assets/faces/livakovic.webp",p15:"assets/faces/rodri.webp",p7:"assets/faces/espart.webp"};
 function photoOf(id){ if(CARD_FACES[id]) return CARD_FACES[id]; if(customPhotos[id]===null) return null; return customPhotos[id]||DEFAULT_PHOTOS[id]||null; }
 function getGame(){const v=sget(K.game);return v?dec(v):null}
 function setGame(g){if(g)sset(K.game,enc(g));else sdel(K.game)}
@@ -2644,7 +2651,7 @@ function evaluate(k,pid){
 }
 
 /* Player cards (trial). To add one: put the image in assets/cards/ and map the player id here. */
-const PLAYER_CARDS={p5:"assets/cards/balde.webp",p25:"assets/cards/bardghji.webp",p8:"assets/cards/christensen.webp",p16:"assets/cards/olmo.webp",p17:"assets/cards/dejong.webp",p11:"assets/cards/ericgarcia.webp",p14:"assets/cards/fermin.webp",p13:"assets/cards/gavi.webp",p21:"assets/cards/yamal.webp",p22:"assets/cards/raphinha.webp",p23:"assets/cards/adeyemi.webp",p18:"assets/cards/bernal.webp",p12:"assets/cards/farinas.webp",p4:"assets/cards/cancelo.webp",p9:"assets/cards/martin.webp",p10:"assets/cards/kounde.webp",p6:"assets/cards/cubarsi.webp",p28:"assets/cards/pedri.webp",p2:"assets/cards/szczesny.webp",p24:"assets/cards/gordon.webp",p20:"assets/cards/abdelkarim.webp",p19:"assets/cards/jesus.webp",p1:"assets/cards/joangarcia.webp",p3:"assets/cards/livakovic.webp",p15:"assets/cards/rodri.webp",p7:"assets/cards/espart.webp"};
+const PLAYER_CARDS={p29:"assets/cards/goren.webp",p5:"assets/cards/balde.webp",p25:"assets/cards/bardghji.webp",p8:"assets/cards/christensen.webp",p16:"assets/cards/olmo.webp",p17:"assets/cards/dejong.webp",p11:"assets/cards/ericgarcia.webp",p14:"assets/cards/fermin.webp",p13:"assets/cards/gavi.webp",p21:"assets/cards/yamal.webp",p22:"assets/cards/raphinha.webp",p23:"assets/cards/adeyemi.webp",p18:"assets/cards/bernal.webp",p12:"assets/cards/farinas.webp",p4:"assets/cards/cancelo.webp",p9:"assets/cards/martin.webp",p10:"assets/cards/kounde.webp",p6:"assets/cards/cubarsi.webp",p28:"assets/cards/pedri.webp",p2:"assets/cards/szczesny.webp",p24:"assets/cards/gordon.webp",p20:"assets/cards/abdelkarim.webp",p19:"assets/cards/jesus.webp",p1:"assets/cards/joangarcia.webp",p3:"assets/cards/livakovic.webp",p15:"assets/cards/rodri.webp",p7:"assets/cards/espart.webp"};
 function cardReveal(pl,el,src){
   const sh=el.querySelector(".shirt"); if(!sh)return;
   const r=sh.getBoundingClientRect();
